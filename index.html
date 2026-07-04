@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Globe Kingdom | Best ICSE School in Bengaluru</title>
+    <!-- FontAwesome for crisp, modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE CONFIGURATIONS & GLOBAL VARIABLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --g-yellow: #ffcc00;     
+            --g-navy: #002147;       
+            --g-text-grey: #64748b;
+            --g-white: #ffffff;
+            --g-green: #00a859;      
+            --g-card-bg: #f8fafc;
+            --radius-premium: 12px;
+            --brand-facebook: #1877f2;
+            --brand-youtube: #ff0000;
+        }
+
+        body {
+            background-color: var(--g-white);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL TOP UTILITY BAR
+           ========================================================================== */
+        .top-utility-bar {
+            background-color: var(--g-yellow);
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .utility-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-left span {
+            margin-right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .utility-socials a {
+            color: var(--g-navy);
+            margin-right: 10px;
+            font-size: 13px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .utility-socials a:hover { transform: scale(1.2); }
+
+        .admission-btn {
+            background-color: var(--g-green);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           3. HORIZONTAL NAV HEADER
+           ========================================================================== */
+        .navbar-header {
+            background-color: var(--g-white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid var(--g-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g-green);
+            font-size: 20px;
+        }
+
+        .logo-text-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-top {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--g-green);
+        }
+
+        .brand-bottom {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g-navy);
+            letter-spacing: 1px;
+        }
+
+        .main-nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .main-nav-links ul li a {
+            text-decoration: none;
+            color: var(--g-navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav-links ul li a:hover,
+        .main-nav-links ul li a.nav-active {
+            color: var(--g-green);
+        }
+
+        .main-nav-links ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--g-green);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav-links ul li a:hover::after,
+        .main-nav-links ul li a.nav-active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. CINEMATIC HERO SHOWCASE SECTION
+           ========================================================================== */
+        .premium-hero {
+            position: relative;
+            height: 75vh;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--g-white);
+            background-image: linear-gradient(to bottom, rgba(0, 33, 71, 0.4) 0%, rgba(0, 20, 40, 0.75) 100%), 
+                              url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-inner-content {
+            width: 85%;
+            max-width: 950px;
+            z-index: 5;
+        }
+
+        .hero-inner-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-subtext {
+            font-size: 1.1rem;
+            color: var(--g-yellow);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--g-yellow);
+            color: var(--g-navy);
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #e1b70e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--g-white);
+            border: 2px solid var(--g-white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--g-white);
+            color: var(--g-navy);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           5. OVERLAPPING BANNER STRIP LAYOUT
+           ========================================================================== */
+        .why-choose-banner-strip {
+            width: 90%;
+            max-width: 1240px;
+            margin: -50px auto 50px auto;
+            position: relative;
+            z-index: 10;
+            background-color: var(--g-navy);
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: var(--radius-premium);
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 33, 71, 0.15);
+        }
+
+        .strip-title-cell {
+            flex: 1 1 300px;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            background-color: rgba(255,255,255,0.02);
+            border-right: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .strip-title-cell h2 {
+            color: var(--g-white);
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.4;
+        }
+
+        .strip-items-grid {
+            flex: 3 1 600px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .strip-cell {
+            flex: 1 1 200px;
+            padding: 40px 25px;
+            text-align: center;
+            color: var(--g-white);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            transition: background-color 0.3s;
+        }
+
+        .strip-cell:last-child {
+            border-right: none;
+        }
+
+        .strip-cell:hover {
+            background-color: rgba(255,255,255,0.02);
+        }
+
+        .yellow-icon-circle {
+            width: 52px;
+            height: 52px;
+            background-color: var(--g-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+            color: var(--g-navy);
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(255, 204, 0, 0.2);
+        }
+
+        .strip-cell h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .strip-cell p {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           6. CORE VALUES MULTI-GRID CARDS
+           ========================================================================== */
+        .features-grid-section {
+            width: 90%;
+            max-width: 1240px;
+            margin: 90px auto;
+        }
+
+        .features-section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .values-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--g-green);
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .features-section-header h2 {
+            font-size: 2.3rem;
+            color: var(--g-navy);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .features-masonry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box-card {
+            background-color: var(--g-card-bg);
+            border-radius: var(--radius-premium);
+            padding: 45px 35px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+        }
+
+        .feature-box-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+
+        .feature-box-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 33, 71, 0.06);
+            background-color: var(--g-white);
+        }
+
+        .feature-box-card:hover::before {
+            background: linear-gradient(90deg, var(--g-green), var(--g-yellow));
+        }
+
+        .box-icon-square {
+            width: 56px;
+            height: 56px;
+            background-color: rgba(255, 204, 0, 0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px auto;
+            color: #b7950b;
+            font-size: 22px;
+            transition: all 0.3s;
+        }
+
+        .feature-box-card:hover .box-icon-square {
+            background-color: var(--g-navy);
+            color: var(--g-white);
+        }
+
+        .feature-box-card h3 {
+            font-size: 17px;
+            color: var(--g-navy);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-box-card p {
+            font-size: 13.5px;
+            color: var(--g-text-grey);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           7. OFFICIAL MASTER SYSTEM FOOTER
+           ========================================================================== */
+        .footer-system { 
+            background-color: var(--g-card-bg); 
+            padding: 70px 0 30px 0; 
+            border-top: 1px solid #e2e8f0; 
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid #e2e8f0;
+        }
+
+        .footer-col h2 { font-size: 17px; color: var(--g-navy); font-weight: 800; margin-bottom: 25px; position: relative; padding-bottom: 8px; }
+        .footer-col h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 3px; background-color: var(--g-yellow); }
+        
+        .footer-col p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .footer-col p i { color: var(--g-green); font-size: 15px; margin-top: 4px; }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-col ul li { text-align: left; }
+        .footer-col ul li a {
+            text-decoration: none; font-size: 14px; color: var(--g-navy); font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--g-green); }
+
+        .footer-base-copyright {
+            width: 92%; max-width: 1240px; margin: 25px auto 0 auto;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--g-text-grey); flex-wrap: wrap; gap: 15px;
+        }
+        
+        .footer-base-socials { display: flex; gap: 15px; }
+        .footer-base-socials a { font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .footer-base-socials a:hover { transform: scale(1.15); }
+        .footer-base-socials .fb-f { color: var(--brand-facebook); }
+        .footer-base-socials .ig-f { color: #d6249f; }
+        .footer-base-socials .yt-f { color: var(--brand-youtube); }
+
+        /* ==========================================================================
+           8. GLOBAL RESPONSIVE MEDIA BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .why-choose-banner-strip { margin-top: 20px; }
+            .strip-title-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: center; justify-content: center;}
+            .strip-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+            .strip-cell:last-child { border-bottom: none; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .utility-container { flex-direction: column; text-align: center; gap: 8px; }
+            .main-nav-links { display: none; }
+            .premium-hero { height: 60vh; }
+            .hero-inner-content h1 { font-size: 1.9rem; }
+            .features-section-header h2 { font-size: 1.7rem; }
+            .features-masonry { grid-template-columns: 1fr; gap: 20px; }
+            .footer-base-copyright { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span><i class="fa-solid fa-location-dot"></i> 5, 1st Main, Akshaya Layout, Bengaluru, 560100</span>
+                <span><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <a href="admission.html" class="admission-btn">Admission 2026-2027</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR HEADER -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="shield-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text-brand">
+                    <span class="brand-top">GREEN GLOBE</span>
+                    <span class="brand-top">KINGDOM</span>
+                </div>
+            </div>
+            <nav class="main-nav-links">
+                <ul>
+                    <li><a href="index.html" class="nav-active">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CINEMATIC HERO SECTION -->
+    <section class="premium-hero">
+        <div class="hero-inner-content">
+            <h1>Welcome to Green Globe Kingdom</h1>
+            <p class="hero-subtext">Best ICSE School in Bengaluru • Affiliated to New Delhi (KA 530) JEE & NEET Prep</p>
+            <div class="hero-cta-group">
+                <a href="about.html" class="btn-primary">Explore Campus</a>
+                <a href="admission.html" class="btn-secondary">Apply Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- OVERLAPPING WHY CHOOSE US BANNER STRIP -->
+    <section class="why-choose-banner-strip">
+        <div class="strip-title-cell">
+            <h2>Why Choose Green Globe Kingdom?</h2>
+        </div>
+        <div class="strip-items-grid">
+            <div class="strip-cell">
+                <div class="yellow-icon-circle"><i class="fa-solid fa-brain"></i></div>
+                <h3>Holistic Education</h3>
+                <p>We focus on deep overall cognitive growth and milestone tracking.</p>
+            </div>
+            <div class="strip-cell">
+                <div class="yellow-icon-circle"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Tech-Driven Learning</h3>
+                <p>Smart interactive classrooms engineered for high media retention.</p>
+            </div>
+            <div class="strip-cell">
+                <div class="yellow-icon-circle"><i class="fa-solid fa-award"></i></div>
+                <h3>Extracurriculars</h3>
+                <p>Nurturing athletic, musical, and competitive talent profiles safely.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE VALUES CONFIGURATION SECTIONS -->
+    <section class="features-grid-section">
+        <div class="features-section-header">
+            <span class="values-tag">Our Core Values</span>
+            <h2>We're redefining early childcare & K12 education</h2>
+        </div>
+
+        <div class="features-masonry">
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3>Active learning</h3>
+                <p>Nurturing individuality and critical thinking paradigms continuously.</p>
+            </div>
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3>Fully Equipped</h3>
+                <p>State-of-the-art Labs, Audio-visual Rooms, and Creative Activity Spaces.</p>
+            </div>
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-users"></i></div>
+                <h3>Expert Teachers</h3>
+                <p>Professionally certified, compassionate, and performance-experienced staff tiers.</p>
+            </div>
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Safe Environment</h3>
+                <p>A highly secure, protected, and encouraging learning ecosystem for children.</p>
+            </div>
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-book-open-reader"></i></div>
+                <h3>Value-based Learning</h3>
+                <p>Our dedicated TILES framework instills foundational principles into future leaders.</p>
+            </div>
+            <div class="feature-box-card">
+                <div class="box-icon-square"><i class="fa-solid fa-face-smile"></i></div>
+                <h3>Fun and Happy</h3>
+                <p>Experiential, project-focused modeling making active curriculum hours beautiful.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICIAL SYSTEM FOOTER -->
+    <footer class="footer-system">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Contact Us</h2>
+                <p><i class="fa-solid fa-location-dot"></i> 5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                <p><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> 080 29903333</p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <ul>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-copyright">
+            <p>© 2026-2027 Green Globe Kingdom. All Rights Reserved.</p>
+            <div class="footer-base-socials">
+                <a href="#" class="fb-f"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="ig-f"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="yt-f"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

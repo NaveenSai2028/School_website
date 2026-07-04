@@ -1,0 +1,109 @@
+/* ==========================================================================
+   [EXACT CLONE] HOME PAGE SPECIFIC STYLES
+   ========================================================================== */
+:root {
+    --clone-yellow: #ffcc00;     
+    --clone-navy: #002147;       
+    --clone-text: #555555;
+    --clone-green: #00a859;      
+    --clone-bg: #f8fafc;
+}
+
+/* 1. Exact Match Utility Bar */
+.top-utility-bar {
+    background-color: var(--clone-yellow);
+    padding: 6px 0;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--clone-navy);
+}
+.utility-container {
+    width: 95%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.utility-left span { margin-right: 25px; display: inline-flex; align-items: center; gap: 6px; }
+.utility-right { display: flex; align-items: center; gap: 20px; }
+.utility-socials a { color: var(--clone-navy); margin-right: 8px; font-size: 13px; }
+.admission-btn {
+    background-color: var(--clone-green); color: #ffffff; text-decoration: none;
+    padding: 4px 14px; border-radius: 20px; font-size: 10px; text-transform: uppercase;
+}
+.affiliation-tag { font-size: 10px; }
+
+/* 2. Exact Match Header Nav */
+.navbar-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf2f7;
+    position: sticky; top: 0; z-index: 999;
+}
+.nav-container {
+    width: 95%; max-width: 1440px; margin: 0 auto; height: 75px;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.logo-box { display: flex; align-items: center; gap: 12px; }
+.shield-logo {
+    width: 45px; height: 45px; border: 2px solid var(--clone-green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: var(--clone-green); font-size: 20px;
+}
+.logo-text-brand { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-top { font-size: 16px; font-weight: 900; color: var(--clone-green); }
+.brand-bottom { font-size: 13px; font-weight: 700; color: var(--clone-navy); letter-spacing: 1px; }
+
+.main-nav-links ul { display: flex; list-style: none; gap: 20px; }
+.main-nav-links ul li a { text-decoration: none; color: var(--clone-navy); font-size: 13px; font-weight: bold; padding: 6px 0; }
+.main-nav-links ul li a:hover, .main-nav-links ul li a.nav-active { color: var(--clone-yellow); }
+.nav-dropdown-item a i { font-size: 9px; margin-left: 2px; }
+
+/* 3. Exact Match Hero Image */
+.image-showcase-hero { width: 100%; overflow: hidden; background-color: #f1f5f9; }
+.hero-image-pane img { width: 100%; height: auto; max-height: 580px; object-fit: cover; display: block; }
+
+/* 4. Exact Match Headings */
+.welcome-heading-wrapper { text-align: center; padding: 40px 20px 20px 20px; }
+.welcome-heading-wrapper h1 { font-size: 28px; color: var(--clone-navy); font-weight: bold; margin-bottom: 8px; }
+.affiliation-subtext { font-size: 14px; color: var(--clone-navy); font-weight: bold; }
+
+/* 5. Exact Match Split Banner */
+.why-choose-banner-strip {
+    width: 90%; max-width: 1200px; margin: 30px auto; background-color: var(--clone-navy);
+    display: flex; flex-wrap: wrap; border-radius: 4px; overflow: hidden;
+}
+.strip-title-cell { flex: 1 1 280px; padding: 30px; display: flex; align-items: center; background-color: rgba(255,255,255,0.02); }
+.strip-title-cell h2 { color: #ffffff; font-size: 20px; line-height: 1.4; }
+.strip-items-grid { flex: 3 1 600px; display: flex; flex-wrap: wrap; }
+.strip-cell { flex: 1 1 200px; padding: 30px 20px; text-align: center; color: #ffffff; border-right: 1px solid rgba(255,255,255,0.08); }
+.strip-cell:last-child { border-right: none; }
+.yellow-icon-circle {
+    width: 50px; height: 50px; background-color: var(--clone-yellow); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; color: var(--clone-navy); font-size: 18px;
+}
+.strip-cell h3 { font-size: 13px; margin-bottom: 6px; }
+.strip-cell p { font-size: 11px; color: #cbd5e1; }
+
+/* 6. Exact Match 6-Card Grid */
+.features-grid-section { width: 90%; max-width: 1200px; margin: 60px auto; }
+.features-section-header { text-align: center; margin-bottom: 40px; }
+.values-tag { font-size: 12px; text-transform: uppercase; font-weight: bold; color: var(--clone-navy); }
+.features-section-header h2 { font-size: 22px; color: var(--clone-navy); margin-top: 6px; }
+
+.features-masonry { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.feature-box-card { background-color: var(--clone-bg); border-radius: 4px; padding: 30px; text-align: center; }
+.box-icon-square {
+    width: 50px; height: 50px; background-color: var(--clone-yellow); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 15px auto; color: var(--clone-navy); font-size: 20px;
+}
+.feature-box-card h3 { font-size: 15px; color: var(--clone-navy); margin-bottom: 8px; }
+.feature-box-card p { font-size: 12px; color: var(--clone-text); line-height: 1.5; }
+
+/* 7. Exact Match Mobile Adjustments */
+@media (max-width: 768px) {
+    .utility-container { flex-direction: column; text-align: center; gap: 6px; }
+    .main-nav-links { display: none; }
+    .welcome-heading-wrapper h1 { font-size: 20px; }
+    .strip-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+}

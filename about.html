@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Green Globe Kingdom</title>
+    <!-- FontAwesome for crisp modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE CONFIGURATIONS & GLOBAL VARIABLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --g-yellow: #ffcc00;     
+            --g-navy: #002147;       
+            --g-text-grey: #64748b;
+            --g-white: #ffffff;
+            --g-green: #00a859;      
+            --g-card-bg: #f8fafc;
+            --radius-premium: 12px;
+            --brand-facebook: #1877f2;
+            --brand-youtube: #ff0000;
+        }
+
+        body {
+            background-color: var(--g-white);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL TOP UTILITY BAR
+           ========================================================================== */
+        .top-utility-bar {
+            background-color: var(--g-yellow);
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .utility-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-left span {
+            margin-right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .utility-socials a {
+            color: var(--g-navy);
+            margin-right: 10px;
+            font-size: 13px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .utility-socials a:hover { transform: scale(1.2); }
+
+        .admission-btn {
+            background-color: var(--g-green);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           3. HORIZONTAL NAV HEADER
+           ========================================================================== */
+        .navbar-header {
+            background-color: var(--g-white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid var(--g-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g-green);
+            font-size: 20px;
+        }
+
+        .logo-text-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-top {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--g-green);
+        }
+
+        .brand-bottom {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g-navy);
+            letter-spacing: 1px;
+        }
+
+        .main-nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .main-nav-links ul li a {
+            text-decoration: none;
+            color: var(--g-navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav-links ul li a:hover,
+        .main-nav-links ul li a.nav-active {
+            color: var(--g-green);
+        }
+
+        .main-nav-links ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--g-green);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav-links ul li a:hover::after,
+        .main-nav-links ul li a.nav-active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. INNER PAGE HEADER BANNER
+           ========================================================================== */
+        .page-title-banner {
+            position: relative;
+            height: 200px;
+            background-color: var(--g-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--g-white);
+            background-image: linear-gradient(135deg, rgba(0, 33, 71, 0.85) 0%, rgba(0, 20, 40, 0.7) 100%), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-text h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .banner-text p {
+            font-size: 13px;
+            color: var(--g-yellow);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           5. TWO-COLUMN ABOUT CONTENT PANELS
+           ========================================================================== */
+        .about-overview-section {
+            padding: 80px 0;
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .about-split-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-media-block {
+            flex: 1 1 450px;
+            position: relative;
+        }
+
+        .about-showcase-img {
+            width: 100%;
+            border-radius: var(--radius-premium);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        .badge-icon-box {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--g-yellow);
+            color: var(--g-navy);
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.25);
+            z-index: 5;
+        }
+
+        .about-text-block {
+            flex: 1 1 500px;
+        }
+
+        .section-tag-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--g-green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .about-text-block h2 {
+            font-size: 2.3rem;
+            color: var(--g-navy);
+            margin-bottom: 25px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .highlight-green {
+            color: var(--g-green);
+        }
+
+        .checklist-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .check-icon {
+            width: 32px;
+            height: 32px;
+            background-color: rgba(255, 204, 0, 0.15);
+            color: #b7950b;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            font-weight: bold;
+        }
+
+        .check-content h3 {
+            font-size: 16px;
+            color: var(--g-navy);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .check-content p {
+            font-size: 14px;
+            color: var(--g-text-grey);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           6. COUNTER STRIP PANEL (Matches layout in image_f855a9.png)
+           ========================================================================== */
+        .stats-counter-strip {
+            background-color: var(--g-card-bg);
+            padding: 60px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats-grid {
+            width: 92%;
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-box {
+            background-color: var(--g-white);
+            padding: 25px;
+            border-radius: var(--radius-premium);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 33, 71, 0.05);
+            color: var(--g-navy);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .stat-info h3 {
+            font-size: 22px;
+            color: var(--g-navy);
+            font-weight: 800;
+        }
+
+        .stat-info p {
+            font-size: 13px;
+            color: var(--g-text-grey);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* ==========================================================================
+           7. OFFICIAL MASTER SYSTEM FOOTER
+           ========================================================================== */
+        .footer-system { 
+            background-color: var(--g-card-bg); 
+            padding: 70px 0 30px 0; 
+            border-top: 1px solid #e2e8f0; 
+        }
+        
+        .footer-grid {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid #e2e8f0;
+        }
+
+        .footer-col h2 { font-size: 17px; color: var(--g-navy); font-weight: 800; margin-bottom: 25px; position: relative; padding-bottom: 8px; }
+        .footer-col h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 3px; background-color: var(--g-yellow); }
+        
+        .footer-col p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .footer-col p i { color: var(--g-green); font-size: 15px; margin-top: 4px; }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-col ul li { text-align: left; }
+        .footer-col ul li a {
+            text-decoration: none; font-size: 14px; color: var(--g-navy); font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--g-green); }
+
+        .footer-base-copyright {
+            width: 92%; max-width: 1240px; margin: 25px auto 0 auto;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--g-text-grey); flex-wrap: wrap; gap: 15px;
+        }
+        
+        .footer-base-socials { display: flex; gap: 15px; }
+        .footer-base-socials a { font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .footer-base-socials a:hover { transform: scale(1.15); }
+        .footer-base-socials .fb-f { color: var(--brand-facebook); }
+        .footer-base-socials .ig-f { color: #d6249f; }
+        .footer-base-socials .yt-f { color: var(--brand-youtube); }
+
+        /* ==========================================================================
+           8. GLOBAL RESPONSIVE MEDIA BREAKPOINTS
+           ========================================================================== */
+        @media(max-width: 992px) {
+            .about-split-container { gap: 35px; }
+            .about-text-block h2 { font-size: 1.9rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media(max-width: 768px) {
+            .utility-container { flex-direction: column; text-align: center; gap: 8px; }
+            .main-nav-links { display: none; }
+            .badge-icon-box { display: none; }
+            .footer-base-copyright { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span><i class="fa-solid fa-location-dot"></i> 5, 1st Main, Akshaya Layout, Bengaluru, 560100</span>
+                <span><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <a href="admission.html" class="admission-btn">Admission 2026-2027</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR HEADER -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="shield-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text-brand">
+                    <span class="brand-top">GREEN GLOBE</span>
+                    <span class="brand-top">KINGDOM</span>
+                </div>
+            </div>
+            <nav class="main-nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="nav-active">About Us</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- INNER PAGE HEADER BANNER -->
+    <section class="page-title-banner">
+        <div class="banner-text">
+            <h2>About Our Kingdom</h2>
+            <p>Home / About Us</p>
+        </div>
+    </section>
+
+    <!-- TWO-COLUMN ABOUT OVERVIEW PANEL -->
+    <section class="about-overview-section">
+        <div class="about-split-container">
+            <div class="about-media-block">
+                <div class="badge-icon-box"><i class="fa-solid fa-book-open"></i></div>
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800" alt="Admissions Open Canvas" class="about-showcase-img">
+            </div>
+            
+            <div class="about-text-block">
+                <span class="section-tag-label">ABOUT US</span>
+                <h2>Welcome to <span class="highlight-green">Green Globe Kingdom</span></h2>
+                
+                <div class="checklist-wrapper">
+                    <div class="check-item">
+                        <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h3>Holistic Education</h3>
+                            <p>We focus on overall growth through practical learning options and the VAK Learning Framework.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h3>Inter-school Competitions</h3>
+                            <p>Our students participate and win various inter-school competitions in Sports, Cultural, and Academic categories.</p>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-icon"><i class="fa-solid fa-check"></i></div>
+                        <div class="check-content">
+                            <h3>NEP 2020 Integration</h3>
+                            <p>Our students are taken through modern, skill-based, and multi-disciplinary educational tracking pathways.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTER STRIP PANEL (With data-target tracking markers matching image_f855a9.png) -->
+    <section class="stats-counter-strip">
+        <div class="stats-grid">
+            <!-- Metric 1: Students -->
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="stat-info">
+                    <h3><span class="js-counter" data-target="400">1</span>+</h3>
+                    <p>Students</p>
+                </div>
+            </div>
+            <!-- Metric 2: Books -->
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+                <div class="stat-info">
+                    <h3><span class="js-counter" data-target="3000">1</span>+</h3>
+                    <p>Total Books</p>
+                </div>
+            </div>
+            <!-- Metric 3: Teachers -->
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="stat-info">
+                    <h3><span class="js-counter" data-target="30">1</span>+</h3>
+                    <p>Teachers</p>
+                </div>
+            </div>
+            <!-- Metric 4: Total Activities -->
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-basketball"></i></div>
+                <div class="stat-info">
+                    <h3><span class="js-counter" data-target="500">1</span>+ per year</h3>
+                    <p>Total Activities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFFICIAL SYSTEM FOOTER -->
+    <footer class="footer-system">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Contact Us</h2>
+                <p><i class="fa-solid fa-location-dot"></i> 5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                <p><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> 080 29903333</p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <ul>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-copyright">
+            <p>© 2026-2027 Green Globe Kingdom. All Rights Reserved.</p>
+            <div class="footer-base-socials">
+                <a href="#" class="fb-f"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="ig-f"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="yt-f"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DYNAMIC SCROLL INTERACTION ANIMATION FOR FAST INCREMENTS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const targetCounters = document.querySelectorAll('.js-counter');
+            const calculationSteps = 35; // Controls uniform rapid execution velocity
+
+            const animateNumericStream = (element) => {
+                const maxTarget = parseInt(element.getAttribute('data-target'), 10);
+                let currentVal = 1;
+                
+                // Set step scaling proportional to the target number size
+                const scalarIncrement = Math.ceil(maxTarget / calculationSteps);
+
+                const streamSequence = setInterval(() => {
+                    currentVal += scalarIncrement;
+                    
+                    if (currentVal >= maxTarget) {
+                        element.innerText = maxTarget;
+                        clearInterval(streamSequence);
+                    } else {
+                        element.innerText = currentVal;
+                    }
+                }, 25); // Loop tick delay window
+            };
+
+            // Intersection observer handles viewport entry detection perfectly
+            const viewportTrigger = new IntersectionObserver((entries, observerInstance) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateNumericStream(entry.target);
+                        observerInstance.unobserve(entry.target); // Unobserve to play once
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            targetCounters.forEach(counterItem => viewportTrigger.observe(counterItem));
+        });
+    </script>
+
+</body>
+</html>

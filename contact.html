@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Green Globe Kingdom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE CONFIGURATIONS & GLOBAL VARIABLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --g-yellow: #ffcc00;     
+            --g-navy: #002147;       
+            --g-text-grey: #64748b;
+            --g-white: #ffffff;
+            --g-green: #00a859;      
+            --g-card-bg: #f8fafc;
+            --radius-premium: 12px;
+            --brand-facebook: #1877f2;
+            --brand-instagram: linear-gradient(45deg, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285ae5 90%);
+            --brand-youtube: #ff0000;
+        }
+
+        body {
+            background-color: var(--g-white);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL TOP UTILITY BAR (Identical to Home page)
+           ========================================================================== */
+        .top-utility-bar {
+            background-color: var(--g-yellow);
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .utility-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-left span {
+            margin-right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .utility-socials a {
+            color: var(--g-navy);
+            margin-right: 10px;
+            font-size: 13px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .utility-socials a:hover { transform: scale(1.2); }
+
+        .admission-btn {
+            background-color: var(--g-green);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           3. HORIZONTAL NAV HEADER (Identical to Home page)
+           ========================================================================== */
+        .navbar-header {
+            background-color: var(--g-white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid var(--g-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g-green);
+            font-size: 20px;
+        }
+
+        .logo-text-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-top {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--g-green);
+        }
+
+        .brand-bottom {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g-navy);
+            letter-spacing: 1px;
+        }
+
+        .main-nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .main-nav-links ul li a {
+            text-decoration: none;
+            color: var(--g-navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav-links ul li a:hover,
+        .main-nav-links ul li a.nav-active {
+            color: var(--g-green);
+        }
+
+        .main-nav-links ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--g-green);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav-links ul li a:hover::after,
+        .main-nav-links ul li a.nav-active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. INNER PAGE HEADER BANNER
+           ========================================================================== */
+        .page-title-banner {
+            position: relative;
+            height: 200px;
+            background-color: var(--g-navy);
+            display: flex; align-items: center; justify-content: center; text-align: center; color: var(--g-white);
+            background-image: linear-gradient(135deg, rgba(0, 33, 71, 0.85) 0%, rgba(0, 20, 40, 0.7) 100%), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+            background-size: cover; background-position: center;
+        }
+
+        .banner-text h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 5px; letter-spacing: -0.5px; }
+        .banner-text p { font-size: 13px; color: var(--g-yellow); font-weight: 600; }
+
+        /* ==========================================================================
+           5. CONTACT SPLIT CONTAINER WORKSPACE
+           ========================================================================== */
+        .contact-workspace-section {
+            background: linear-gradient(180deg, var(--g-card-bg) 0%, #ffffff 100%);
+            padding: 80px 0;
+        }
+
+        .workspace-container {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px;
+        }
+
+        /* Input Form Block Panel */
+        .contact-form-block {
+            background-color: var(--g-white);
+            border-radius: 12px; padding: 50px;
+            box-shadow: 0 10px 35px rgba(0,33,71,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .contact-form-block h2 { font-size: 26px; color: var(--g-navy); margin-bottom: 8px; font-weight: 800; }
+        .contact-form-block p { font-size: 14px; color: var(--g-text-grey); margin-bottom: 35px; }
+
+        .form-row { display: flex; gap: 25px; margin-bottom: 25px; }
+        .form-group { flex: 1; display: flex; flex-direction: column; }
+        .form-group input, .form-group textarea {
+            padding: 14px 18px; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 6px;
+            outline: none; background-color: #ffffff; color: #334155; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--g-green); box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.1);
+        }
+
+        .btn-send-message {
+            background-color: var(--g-yellow); color: var(--g-navy); border: none;
+            padding: 15px 40px; font-size: 14px; font-weight: 700; border-radius: 6px;
+            cursor: pointer; transition: all 0.3s; margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+        }
+        .btn-send-message:hover { background-color: #e1b70e; transform: translateY(-2px); }
+
+        /* Information Columns Right */
+        .contact-details-block { display: flex; flex-direction: column; gap: 25px; }
+
+        .premium-info-card {
+            background-color: var(--g-white); border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 25px 30px; display: flex; align-items: flex-start; gap: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .info-icon-box {
+            width: 52px; height: 52px; background-color: rgba(0, 33, 71, 0.05);
+            color: var(--g-navy); font-size: 20px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            transition: all 0.3s;
+        }
+        .premium-info-card:hover .info-icon-box { background-color: var(--g-navy); color: var(--g-white); }
+
+        .info-text-box h3 { font-size: 16px; font-weight: 800; color: var(--g-navy); margin-bottom: 6px; }
+        .info-text-box p { font-size: 14px; color: #475569; line-height: 1.6; }
+
+        /* ==========================================================================
+           6. OFFICIAL PREMIUM SOCIAL MEDIA BUTTONS HUB
+           ========================================================================== */
+        .premium-social-hub {
+            background-color: var(--g-white); border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .premium-social-hub h3 { font-size: 16px; font-weight: 800; color: var(--g-navy); margin-bottom: 20px; }
+        
+        .social-brand-grid { display: flex; justify-content: center; gap: 20px; }
+        
+        .social-brand-btn {
+            width: 54px; height: 54px; border-radius: 50%; background-color: var(--g-card-bg);
+            display: flex; align-items: center; justify-content: center; font-size: 22px;
+            text-decoration: none; color: var(--g-navy); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        
+        .social-brand-btn.fb-hook:hover { background-color: var(--brand-facebook); color: #ffffff; transform: translateY(-5px); box-shadow: 0 8px 20px rgba(24, 119, 242, 0.35); }
+        .social-brand-btn.ig-hook:hover { background: var(--brand-instagram); color: #ffffff; transform: translateY(-5px); box-shadow: 0 8px 20px rgba(214, 36, 159, 0.35); }
+        .social-brand-btn.yt-hook:hover { background-color: var(--brand-youtube); color: #ffffff; transform: translateY(-5px); box-shadow: 0 8px 20px rgba(255, 0, 0, 0.35); }
+
+        /* ==========================================================================
+           7. SATELLITE GOOGLE MAPS EMBED
+           ========================================================================== */
+        .premium-maps-section {
+            width: 92%; max-width: 1240px; margin: 0 auto 80px auto;
+            border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0;
+            box-shadow: 0 15px 35px rgba(0,33,71,0.06); height: 450px;
+        }
+        .premium-maps-section iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* ==========================================================================
+           8. MASTER SYSTEM FOOTER
+           ========================================================================== */
+        .footer-system { background-color: var(--g-card-bg); padding: 70px 0 30px 0; border-top: 1px solid #e2e8f0; }
+        .footer-grid {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid #e2e8f0;
+        }
+
+        .footer-col h2 { font-size: 17px; color: var(--g-navy); font-weight: 800; margin-bottom: 25px; position: relative; padding-bottom: 8px; }
+        .footer-col h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 3px; background-color: var(--g-yellow); }
+        
+        .footer-col p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .footer-col p i { color: var(--g-green); font-size: 15px; margin-top: 4px; }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-col ul li { text-align: left; }
+        .footer-col ul li a {
+            text-decoration: none; font-size: 14px; color: var(--g-navy); font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--g-green); }
+
+        .footer-base-copyright {
+            width: 92%; max-width: 1240px; margin: 25px auto 0 auto;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--g-text-grey); flex-wrap: wrap; gap: 15px;
+        }
+        
+        .footer-base-socials { display: flex; gap: 15px; }
+        .footer-base-socials a { font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .footer-base-socials a:hover { transform: scale(1.15); }
+        .footer-base-socials .fb-f { color: var(--brand-facebook); }
+        .footer-base-socials .ig-f { color: #d6249f; }
+        .footer-base-socials .yt-f { color: var(--brand-youtube); }
+
+        /* ==========================================================================
+           9. RESPONSIVE CONTROLS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .workspace-container { grid-template-columns: 1fr; gap: 40px; }
+            .premium-maps-section { height: 350px; }
+        }
+        @media (max-width: 768px) {
+            .utility-container { flex-direction: column; text-align: center; gap: 8px; }
+            .main-nav-links { display: none; }
+            .contact-form-block { padding: 35px 25px; }
+            .form-row { flex-direction: column; gap: 25px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-base-copyright { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span><i class="fa-solid fa-location-dot"></i> 5, 1st Main, Akshaya Layout, Bengaluru, 560100</span>
+                <span><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-socials">
+                    <a href="#"><i class="fa-solid fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-solid fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-solid fa-brands fa-youtube"></i></a>
+                </div>
+                <a href="admission.html" class="admission-btn">Admission 2026-2027</a>
+            </div>
+        </div>
+    </div>
+
+    <header class="navbar-header">
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="shield-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text-brand">
+                    <span class="brand-top">GREEN GLOBE</span>
+                    <span class="brand-top">KINGDOM</span>
+                </div>
+            </div>
+            <nav class="main-nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-active">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-title-banner">
+        <div class="banner-text">
+            <h2>Get In Touch</h2>
+            <p>Home / Contact Us</p>
+        </div>
+    </section>
+
+    <section class="contact-workspace-section">
+        <div class="workspace-container">
+            
+            <div class="contact-form-block">
+                <h2>Send Us A Message</h2>
+                <p>Have a query? Fill out the details below and our campus management panel will handle your response milestone directly.</p>
+                
+                <form action="#" method="POST">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <textarea rows="5" placeholder="Your Message Here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-send-message">Send Secure Message</button>
+                </form>
+            </div>
+
+            <div class="contact-details-block">
+                <div class="premium-info-card">
+                    <div class="info-icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="info-text-box">
+                        <h3>Campus Address</h3>
+                        <p>5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                    </div>
+                </div>
+
+                <div class="premium-info-card">
+                    <div class="info-icon-box"><i class="fa-solid fa-headset"></i></div>
+                    <div class="info-text-box">
+                        <h3>Contact Desk</h3>
+                        <p>+080-29903333<br>+91 9164469966</p>
+                    </div>
+                </div>
+
+                <div class="premium-info-card">
+                    <div class="info-icon-box"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div class="info-text-box">
+                        <h3>Electronic Mail</h3>
+                        <p>greenglobeacademy21@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="premium-social-hub">
+                    <h3>Follow Our Social Channels</h3>
+                    <div class="social-brand-grid">
+                        <a href="https://facebook.com" target="_blank" class="social-brand-btn fb-hook" title="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-brand-btn ig-hook" title="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-brand-btn yt-hook" title="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="premium-maps-section">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.344439050519!2d77.67660207572714!3d12.885542717466858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae13402773cbb7%3A0xc3457a151b72e505!2sGreen%20Globe%20Academy!5e0!3m2!1sen!2sin!4v1718900000000!5m2!1sen!2sin"
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </section>
+
+    <footer class="footer-system">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Contact Us</h2>
+                <p><i class="fa-solid fa-location-dot"></i> 5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                <p><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> 080 29903333</p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <ul>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-copyright">
+            <p>© 2026-2027 Green Globe Kingdom. All Rights Reserved.</p>
+            <div class="footer-base-socials">
+                <a href="#" class="fb-f"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="ig-f"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="yt-f"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

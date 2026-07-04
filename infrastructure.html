@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure | Green Globe Kingdom</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE CONFIGURATIONS & GLOBAL VARIABLES
+           ========================================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --g-yellow: #ffcc00;     
+            --g-navy: #002147;       
+            --g-text-grey: #64748b;
+            --g-white: #ffffff;
+            --g-green: #00a859;      
+            --g-card-bg: #f8fafc;
+            --radius-premium: 12px;
+            --brand-facebook: #1877f2;
+            --brand-youtube: #ff0000;
+        }
+
+        body {
+            background-color: var(--g-white);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL TOP UTILITY BAR (Identical to Home page)
+           ========================================================================== */
+        .top-utility-bar {
+            background-color: var(--g-yellow);
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .utility-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-left span {
+            margin-right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .utility-socials a {
+            color: var(--g-navy);
+            margin-right: 10px;
+            font-size: 13px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .utility-socials a:hover { transform: scale(1.2); }
+
+        .admission-btn {
+            background-color: var(--g-green);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           3. HORIZONTAL NAV HEADER (Identical to Home page)
+           ========================================================================== */
+        .navbar-header {
+            background-color: var(--g-white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid var(--g-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g-green);
+            font-size: 20px;
+        }
+
+        .logo-text-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-top {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--g-green);
+        }
+
+        .brand-bottom {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g-navy);
+            letter-spacing: 1px;
+        }
+
+        .main-nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .main-nav-links ul li a {
+            text-decoration: none;
+            color: var(--g-navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav-links ul li a:hover,
+        .main-nav-links ul li a.nav-active {
+            color: var(--g-green);
+        }
+
+        .main-nav-links ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--g-green);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav-links ul li a:hover::after,
+        .main-nav-links ul li a.nav-active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. INNER PAGE HEADER BANNER
+           ========================================================================== */
+        .page-title-banner {
+            position: relative;
+            height: 200px;
+            background-color: var(--g-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--g-white);
+            background-image: linear-gradient(135deg, rgba(0, 33, 71, 0.85) 0%, rgba(0, 20, 40, 0.7) 100%), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-text h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .banner-text p {
+            font-size: 13px;
+            color: var(--g-yellow);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           5. INFRASTRUCTURE INTRODUCTION
+           ========================================================================== */
+        .infra-intro {
+            padding: 80px 0 40px 0;
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .infra-intro h2 {
+            font-size: 2.3rem;
+            color: var(--g-navy);
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .infra-intro p {
+            font-size: 15px;
+            color: var(--g-text-grey);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           6. INTERACTIVE FACILITIES MASONRY GRID
+           ========================================================================== */
+        .infra-grid {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto 80px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .infra-card {
+            background-color: var(--g-white);
+            border-radius: var(--radius-premium);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .infra-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 33, 71, 0.08);
+        }
+
+        .infra-img-frame {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background-color: #cbd5e1;
+        }
+
+        .infra-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .infra-card:hover .infra-img-frame img {
+            transform: scale(1.05);
+        }
+
+        .infra-details {
+            padding: 25px;
+        }
+
+        .infra-details h3 {
+            font-size: 16px;
+            color: var(--g-navy);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .infra-details h3 i {
+            color: var(--g-green);
+        }
+
+        .infra-details p {
+            font-size: 13.5px;
+            color: var(--g-text-grey);
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           7. SMART ENVIRONMENT FEATURE BANNER
+           ========================================================================== */
+        .tech-strip {
+            background-color: var(--g-navy);
+            color: var(--g-white);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .tech-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tech-container i {
+            font-size: 32px;
+            color: var(--g-yellow);
+            margin-bottom: 15px;
+        }
+
+        .tech-container h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .tech-container p {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           8. OFFICIAL MASTER SYSTEM FOOTER (Identical to Home page)
+           ========================================================================== */
+        .footer-system { 
+            background-color: var(--g-card-bg); 
+            padding: 70px 0 30px 0; 
+            border-top: 1px solid #e2e8f0; 
+        }
+        
+        .footer-grid {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid #e2e8f0;
+        }
+
+        .footer-col h2 { font-size: 17px; color: var(--g-navy); font-weight: 800; margin-bottom: 25px; position: relative; padding-bottom: 8px; }
+        .footer-col h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 3px; background-color: var(--g-yellow); }
+        
+        .footer-col p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .footer-col p i { color: var(--g-green); font-size: 15px; margin-top: 4px; }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-col ul li { text-align: left; }
+        .footer-col ul li a {
+            text-decoration: none; font-size: 14px; color: var(--g-navy); font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--g-green); }
+
+        .footer-base-copyright {
+            width: 92%; max-width: 1240px; margin: 25px auto 0 auto;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--g-text-grey); flex-wrap: wrap; gap: 15px;
+        }
+        
+        .footer-base-socials { display: flex; gap: 15px; }
+        .footer-base-socials a { font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .footer-base-socials a:hover { transform: scale(1.15); }
+        .footer-base-socials .fb-f { color: var(--brand-facebook); }
+        .footer-base-socials .ig-f { color: #d6249f; }
+        .footer-base-socials .yt-f { color: var(--brand-youtube); }
+
+        /* ==========================================================================
+           9. GLOBAL RESPONSIVE MEDIA BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .infra-intro h2, .tech-container h2 { font-size: 1.9rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .utility-container { flex-direction: column; text-align: center; gap: 8px; }
+            .main-nav-links { display: none; }
+            .infra-grid { grid-template-columns: 1fr; }
+            .infra-img-frame { height: 180px; }
+            .footer-base-copyright { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span><i class="fa-solid fa-location-dot"></i> 5, 1st Main, Akshaya Layout, Bengaluru, 560100</span>
+                <span><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <a href="admission.html" class="admission-btn">Admission 2026-2027</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR HEADER -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="shield-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text-brand">
+                    <span class="brand-top">GREEN GLOBE</span>
+                    <span class="brand-top">KINGDOM</span>
+                </div>
+            </div>
+            <nav class="main-nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html" class="nav-active">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- INNER PAGE HEADER BANNER -->
+    <section class="page-title-banner">
+        <div class="banner-text">
+            <h2>Campus Infrastructure</h2>
+            <p>Home / Infrastructure</p>
+        </div>
+    </section>
+
+    <!-- INTRO STATEMENT -->
+    <section class="infra-intro">
+        <h2>World-Class Educational Facilities</h2>
+        <p>Green Globe Kingdom provides an exceptionally equipped physical ecosystem engineered specifically to foster creative baseline processing, research collaboration, and athletic safety.</p>
+    </section>
+
+    <!-- FACILITIES GRID -->
+    <section class="infra-grid">
+        <!-- block 1: Smart Classrooms -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=800" alt="Smart Classrooms Asset">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-chalkboard"></i> Digitized Classrooms</h3>
+                <p>Spacious, climate-controlled layout spaces featuring interactive multi-touch displays designed to amplify visual synthesis and subject retention.</p>
+            </div>
+        </div>
+
+        <!-- block 2: Research Labs -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=800" alt="Scientific Research Labs">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-flask-vial"></i> State-of-the-art Labs</h3>
+                <p>Advanced diagnostic facilities for Physics, Chemistry, and Biology engineered to support experimental testing under strict safety standards.</p>
+            </div>
+        </div>
+
+        <!-- block 3: Resource Library -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800" alt="Central Resource Library">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-book-bookmark"></i> Integrated Resource Hub</h3>
+                <p>A sprawling central asset store containing thousands of research texts, reference ledgers, and terminal portals linked to academic journals.</p>
+            </div>
+        </div>
+
+        <!-- block 4: Sports Arena -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=800" alt="Athletic Sports Complex">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-basketball"></i> Sports Complex</h3>
+                <p>Vast, professional standard playing courts and indoor workout configurations managed by certified trainers for athletic safety.</p>
+            </div>
+        </div>
+
+        <!-- block 5: Audio-Visual Hall -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800" alt="Audio Visual Conference Auditoriums">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-clapperboard"></i> Audio-Visual Theater</h3>
+                <p>Premium presentation setups boasting dynamic acoustics engineered to support community conferences and creative showcases smoothly.</p>
+            </div>
+        </div>
+
+        <!-- block 6: Computer Terminal Lab -->
+        <div class="infra-card">
+            <div class="infra-img-frame">
+                <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800" alt="Computing Lab Facility">
+            </div>
+            <div class="infra-details">
+                <h3><i class="fa-solid fa-laptop-code"></i> Advanced Computing Lab</h3>
+                <p>High-speed networking architecture containing modern terminal computational configurations for coding training and algorithmic exploration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART ENVIRONMENT STRIP -->
+    <section class="tech-strip">
+        <div class="tech-container">
+            <i class="fa-solid fa-microchip"></i>
+            <h2>Eco-Friendly Secure Innovation Ecosystem</h2>
+            <p>Our campus utilizes green architectural metrics—including modern clean energy arrays and deep waste recycling programs—working alongside precise digital monitoring networks to keep our learning zones safe, clean, and highly effective.</p>
+        </div>
+    </section>
+
+    <!-- OFFICIAL SYSTEM FOOTER -->
+    <footer class="footer-system">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Contact Us</h2>
+                <p><i class="fa-solid fa-location-dot"></i> 5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                <p><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> 080 29903333</p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <ul>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-copyright">
+            <p>© 2026-2027 Green Globe Kingdom. All Rights Reserved.</p>
+            <div class="footer-base-socials">
+                <a href="#" class="fb-f"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="ig-f"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="yt-f"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

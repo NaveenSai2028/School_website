@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Careers | Green Globe Kingdom</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CORE CONFIGURATIONS & GLOBAL VARIABLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --g-yellow: #ffcc00;     
+            --g-navy: #002147;       
+            --g-text-grey: #64748b;
+            --g-white: #ffffff;
+            --g-green: #00a859;      
+            --g-card-bg: #f8fafc;
+            --radius-premium: 12px;
+            --brand-facebook: #1877f2;
+            --brand-youtube: #ff0000;
+        }
+
+        body {
+            background-color: var(--g-white);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL TOP UTILITY BAR (Identical to Home page)
+           ========================================================================== */
+        .top-utility-bar {
+            background-color: var(--g-yellow);
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .utility-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .utility-left span {
+            margin-right: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .utility-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .utility-socials a {
+            color: var(--g-navy);
+            margin-right: 10px;
+            font-size: 13px;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+        .utility-socials a:hover { transform: scale(1.2); }
+
+        .admission-btn {
+            background-color: var(--g-green);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           3. HORIZONTAL NAV HEADER (Identical to Home page)
+           ========================================================================== */
+        .navbar-header {
+            background-color: var(--g-white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .nav-container {
+            width: 92%;
+            max-width: 1440px;
+            margin: 0 auto;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .shield-logo {
+            width: 46px;
+            height: 46px;
+            border: 2px solid var(--g-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--g-green);
+            font-size: 20px;
+        }
+
+        .logo-text-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-top {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--g-green);
+        }
+
+        .brand-bottom {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--g-navy);
+            letter-spacing: 1px;
+        }
+
+        .main-nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .main-nav-links ul li a {
+            text-decoration: none;
+            color: var(--g-navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav-links ul li a:hover,
+        .main-nav-links ul li a.nav-active {
+            color: var(--g-green);
+        }
+
+        .main-nav-links ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--g-green);
+            transition: width 0.3s ease;
+        }
+
+        .main-nav-links ul li a:hover::after,
+        .main-nav-links ul li a.nav-active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           4. INNER PAGE HEADER BANNER
+           ========================================================================== */
+        .page-title-banner {
+            position: relative;
+            height: 200px;
+            background-color: var(--g-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--g-white);
+            background-image: linear-gradient(135deg, rgba(0, 33, 71, 0.85) 0%, rgba(0, 20, 40, 0.7) 100%), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-text h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .banner-text p {
+            font-size: 13px;
+            color: var(--g-yellow);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================================
+           5. CAREERS CULTURE SECTION
+           ========================================================================== */
+        .culture-section {
+            padding: 80px 0;
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .culture-section h2 {
+            font-size: 2.3rem;
+            color: var(--g-navy);
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .culture-section p.sub-desc {
+            font-size: 15px;
+            color: var(--g-text-grey);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .step-card {
+            flex: 1 1 280px;
+            background-color: var(--g-card-bg);
+            padding: 40px 30px;
+            border-radius: var(--radius-premium);
+            border-top: 4px solid var(--g-green);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--g-green);
+            transition: transform 0.3s;
+        }
+        .step-card:hover { transform: translateY(-5px); }
+
+        .step-icon {
+            font-size: 28px;
+            color: var(--g-navy);
+            margin-bottom: 15px;
+        }
+
+        .step-card h3 {
+            font-size: 16px;
+            color: var(--g-navy);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .step-card p {
+            font-size: 13px;
+            color: var(--g-text-grey);
+        }
+
+        /* ==========================================================================
+           6. CURRENT VACANCIES LISTING
+           ========================================================================== */
+        .vacancies-section {
+            background-color: var(--g-card-bg);
+            padding: 80px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vacancies-container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .vacancies-container h2 {
+            font-size: 2.3rem;
+            color: var(--g-navy);
+            margin-bottom: 35px;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .jobs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .job-card {
+            background-color: var(--g-white);
+            border-radius: var(--radius-premium);
+            padding: 25px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--g-yellow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .job-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .job-details h3 {
+            font-size: 17px;
+            color: var(--g-navy);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--g-text-grey);
+            font-weight: 500;
+        }
+
+        .job-meta span i {
+            margin-right: 5px;
+            color: var(--g-green);
+        }
+
+        .job-action a {
+            background-color: var(--g-navy);
+            color: var(--g-white);
+            text-decoration: none;
+            padding: 10px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .job-action a:hover {
+            background-color: var(--g-green);
+        }
+
+        /* ==========================================================================
+           7. APPLICATION RESUME SUBMISSION FORM
+           ========================================================================== */
+        .application-form-section {
+            padding: 80px 0;
+            width: 90%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .form-panel {
+            background-color: var(--g-white);
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-premium);
+            padding: 50px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.03);
+        }
+
+        .form-panel h2 {
+            font-size: 24px;
+            color: var(--g-navy);
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .form-panel p {
+            font-size: 14px;
+            color: var(--g-text-grey);
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--g-navy);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            padding: 12px 16px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #334155;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--g-green);
+        }
+
+        .file-upload-box {
+            border: 2px dashed #cbd5e1;
+            padding: 30px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: var(--g-card-bg);
+        }
+
+        .file-upload-box i {
+            font-size: 26px;
+            color: var(--g-text-grey);
+            margin-bottom: 10px;
+        }
+
+        .file-upload-box p {
+            margin-bottom: 0;
+            font-size: 13px;
+        }
+
+        .btn-submit-form {
+            width: 100%;
+            background-color: var(--g-yellow);
+            color: var(--g-navy);
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+        }
+
+        .btn-submit-form:hover {
+            background-color: #e1b70e;
+        }
+
+        /* ==========================================================================
+           8. OFFICIAL MASTER SYSTEM FOOTER (Identical to Home page)
+           ========================================================================== */
+        .footer-system { 
+            background-color: var(--g-card-bg); 
+            padding: 70px 0 30px 0; 
+            border-top: 1px solid #e2e8f0; 
+        }
+        
+        .footer-grid {
+            width: 92%; max-width: 1240px; margin: 0 auto;
+            display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; padding-bottom: 50px; border-bottom: 1px solid #e2e8f0;
+        }
+
+        .footer-col h2 { font-size: 17px; color: var(--g-navy); font-weight: 800; margin-bottom: 25px; position: relative; padding-bottom: 8px; }
+        .footer-col h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 35px; height: 3px; background-color: var(--g-yellow); }
+        
+        .footer-col p { font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 10px; text-align: left; }
+        .footer-col p i { color: var(--g-green); font-size: 15px; margin-top: 4px; }
+
+        .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-col ul li { text-align: left; }
+        .footer-col ul li a {
+            text-decoration: none; font-size: 14px; color: var(--g-navy); font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: color 0.2s;
+        }
+        .footer-col ul li a:hover { color: var(--g-green); }
+
+        .footer-base-copyright {
+            width: 92%; max-width: 1240px; margin: 25px auto 0 auto;
+            display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--g-text-grey); flex-wrap: wrap; gap: 15px;
+        }
+        
+        .footer-base-socials { display: flex; gap: 15px; }
+        .footer-base-socials a { font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .footer-base-socials a:hover { transform: scale(1.15); }
+        .footer-base-socials .fb-f { color: var(--brand-facebook); }
+        .footer-base-socials .ig-f { color: #d6249f; }
+        .footer-base-socials .yt-f { color: var(--brand-youtube); }
+
+        /* ==========================================================================
+           9. GLOBAL RESPONSIVE MEDIA BREAKPOINTS
+           ========================================================================== */
+        @media(max-width: 992px) {
+            .culture-section h2, .vacancies-section h2 { font-size: 1.9rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+
+        @media(max-width: 768px) {
+            .utility-container { flex-direction: column; text-align: center; gap: 8px; }
+            .main-nav-links { display: none; }
+            .job-card { flex-direction: column; text-align: center; gap: 18px; padding: 25px; }
+            .job-meta { justify-content: center; flex-wrap: wrap; gap: 12px; }
+            .form-row { flex-direction: column; gap: 20px; }
+            .form-panel { padding: 30px 20px; }
+            .footer-base-copyright { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="top-utility-bar">
+        <div class="utility-container">
+            <div class="utility-left">
+                <span><i class="fa-solid fa-location-dot"></i> 5, 1st Main, Akshaya Layout, Bengaluru, 560100</span>
+                <span><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</span>
+            </div>
+            <div class="utility-right">
+                <div class="utility-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+                <a href="admission.html" class="admission-btn">Admission 2026-2027</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR HEADER -->
+    <header class="navbar-header">
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="shield-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="logo-text-brand">
+                    <span class="brand-top">GREEN GLOBE</span>
+                    <span class="brand-top">KINGDOM</span>
+                </div>
+            </div>
+            <nav class="main-nav-links">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="admission.html">Admission</a></li>
+                    <li><a href="careers.html" class="nav-active">Careers</a></li>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- INNER PAGE HEADER BANNER -->
+    <section class="page-title-banner">
+        <div class="banner-text">
+            <h2>Join Our Team</h2>
+            <p>Home / Careers</p>
+        </div>
+    </section>
+
+    <!-- CULTURE & HIRING STEPS SECTION -->
+    <section class="culture-section">
+        <h2>Grow Your Career With Us</h2>
+        <p class="sub-desc">We value innovative teaching methods, passion for student development, and professional integrity. Join an ecosystem built for pedagogical impact.</p>
+        
+        <div class="process-steps">
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-file-signature"></i></div>
+                <h3>1. Online Application</h3>
+                <p>Submit your academic profile, experience metrics, and updated professional curriculum vitae directly using our form below.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+                <h3>2. Panel Interview</h3>
+                <p>Shortlisted candidates enter a technical evaluation panel round to analyze domain competency and cultural alignment.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-chalkboard"></i></div>
+                <h3>3. Demo Session</h3>
+                <p>Present a brief live demonstration class showcasing core methodology and student orchestration proficiency.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRENT VACANCIES LISTING -->
+    <section class="vacancies-section">
+        <div class="vacancies-container">
+            <h2>Current Openings</h2>
+            
+            <div class="jobs-list">
+                <!-- Job 1 -->
+                <div class="job-card">
+                    <div class="job-details">
+                        <h3>PRT - Mathematics Teacher</h3>
+                        <div class="job-meta">
+                            <span><i class="fa-solid fa-briefcase"></i> Full-Time</span>
+                            <span><i class="fa-solid fa-graduation-cap"></i> B.Ed / National Board Equivalency</span>
+                            <span><i class="fa-solid fa-clock"></i> 2-4 Years Exp</span>
+                        </div>
+                    </div>
+                    <div class="job-action">
+                        <a href="#apply-now">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="job-card">
+                    <div class="job-details">
+                        <h3>TGT - English Literature & Language</h3>
+                        <div class="job-meta">
+                            <span><i class="fa-solid fa-briefcase"></i> Full-Time</span>
+                            <span><i class="fa-solid fa-graduation-cap"></i> Postgraduate + B.Ed</span>
+                            <span><i class="fa-solid fa-clock"></i> 3+ Years Exp</span>
+                        </div>
+                    </div>
+                    <div class="job-action">
+                        <a href="#apply-now">Apply Now</a>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="job-card">
+                    <div class="job-details">
+                        <h3>NTT - Early Childhood Educator</h3>
+                        <div class="job-meta">
+                            <span><i class="fa-solid fa-briefcase"></i> Full-Time</span>
+                            <span><i class="fa-solid fa-graduation-cap"></i> Nursery Teacher Training Certification</span>
+                            <span><i class="fa-solid fa-clock"></i> 1-3 Years Exp</span>
+                        </div>
+                    </div>
+                    <div class="job-action">
+                        <a href="#apply-now">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURE CV SUBMISSION FORM -->
+    <section class="application-form-section" id="apply-now">
+        <div class="form-panel">
+            <h2>Apply For Position</h2>
+            <p>Fill out the data fields carefully. Our technical HR panel coordinates milestones directly over verified email feeds.</p>
+            
+            <form action="#" method="POST" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fname">Full Name *</label>
+                        <input type="text" id="fname" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="femail">Email Address *</label>
+                        <input type="email" id="femail" required placeholder="name@domain.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fphone">Phone Number *</label>
+                        <input type="tel" id="fphone" required placeholder="Enter contact number">
+                    </div>
+                    <div class="form-group">
+                        <label for="fpos">Target Position *</label>
+                        <select id="fpos" required>
+                            <option value="">Select Target Role</option>
+                            <option value="prt-math">PRT - Mathematics</option>
+                            <option value="tgt-english">TGT - English</option>
+                            <option value="ntt-childhood">NTT - Early Childhood</option>
+                            <option value="other-staff">Administrative / Other Staff</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="fexp">Experience Summary</label>
+                    <textarea id="fexp" rows="4" placeholder="Briefly detail past assignments, institutional performance, and pedagogical accomplishments..."></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label>Upload Curriculum Vitae (PDF/Docx format max 5MB) *</label>
+                    <div class="file-upload-box">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Click to browse files or drag and drop document</p>
+                        <input type="file" required style="display: none;" id="cv-file">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-form">Submit Application Platform</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- OFFICIAL SYSTEM FOOTER -->
+    <footer class="footer-system">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2>Contact Us</h2>
+                <p><i class="fa-solid fa-location-dot"></i> 5, 1st Main, 1st Cross Rd, Akshaya Layout, Naganathapura, Rayasandra, Bengaluru, Karnataka 560100</p>
+                <p><i class="fa-solid fa-envelope"></i> greenglobeacademy21@gmail.com</p>
+                <p><i class="fa-solid fa-phone"></i> 080 29903333</p>
+            </div>
+            <div class="footer-col">
+                <h2>Links</h2>
+                <ul>
+                    <li><a href="policies.html">School Policies</a></li>
+                    <li><a href="infrastructure.html">Infrastructure</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-base-copyright">
+            <p>© 2026-2027 Green Globe Kingdom. All Rights Reserved.</p>
+            <div class="footer-base-socials">
+                <a href="#" class="fb-f"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="ig-f"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="yt-f"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
